@@ -85,7 +85,7 @@ export const MY_WORKS: WorkShowcaseItem[] = [
     technologies: ['Vue 2'],
     links: [
       {
-        href: 'https://kennzeichen-suche.de',
+        href: 'https://gerasem.github.io/kennzeichen-suche/',
         label: { de: 'Website öffnen', en: 'Visit website' },
       },
       {
