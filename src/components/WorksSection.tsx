@@ -90,12 +90,12 @@ function WorkGallery({
 
   if (count === 1) {
     return (
-      <div className="h-full">
+      <div className="flex h-full items-center justify-center">
         <PreviewImage
           image={work.images[0]}
           locale={locale}
           onClick={() => onOpenLightbox(0)}
-          className={`aspect-[16/10] ${work.compact ? '' : 'h-full min-h-[230px]'}`}
+          className="aspect-[16/10] max-w-[360px]"
         />
       </div>
     );
@@ -221,9 +221,7 @@ export function WorksSection({ locale }: WorksSectionProps) {
                     delay: idx * 0.06,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`grid grid-cols-1 items-stretch gap-6 rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-[0_8px_28px_-10px_rgba(30,41,59,0.06)] transition-shadow duration-200 hover:shadow-[0_14px_34px_-10px_rgba(30,41,59,0.1)] sm:p-6 lg:grid-cols-12 ${
-                    work.compact ? 'lg:max-w-4xl' : ''
-                  }`}
+                  className="grid grid-cols-1 items-stretch gap-6 rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-[0_8px_28px_-10px_rgba(30,41,59,0.06)] transition-shadow duration-200 hover:shadow-[0_14px_34px_-10px_rgba(30,41,59,0.1)] sm:p-6 lg:grid-cols-12"
                 >
                   {/* Left Details Column */}
                   <div
@@ -294,24 +292,26 @@ export function WorksSection({ locale }: WorksSectionProps) {
                         </div>
                       </div>
 
-                      {/* Direct Link */}
-                      <div>
-                        <a
-                          href={work.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-[0_4px_12px_-2px_rgba(30,41,59,0.05)] transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/40 hover:text-[#2563EB] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-                        >
-                          <span>{work.linkLabel[locale]}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-                        </a>
+                      <div className="flex flex-wrap gap-2">
+                        {work.links.map(({ href, label }) => (
+                          <a
+                            key={href}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-[0_4px_12px_-2px_rgba(30,41,59,0.05)] transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/40 hover:text-[#2563EB] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                          >
+                            <span>{label[locale]}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                          </a>
+                        ))}
                       </div>
                     </div>
                   </div>
 
                   {/* Right Adaptive 1 / 2 / 3 Image Gallery */}
                   {hasImages && (
-                    <div className={`lg:col-span-7 ${work.compact ? 'lg:self-center' : ''}`}>
+                    <div className="lg:col-span-7">
                       <WorkGallery
                         work={work}
                         locale={locale}

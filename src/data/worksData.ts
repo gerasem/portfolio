@@ -19,51 +19,16 @@ export interface WorkShowcaseItem {
   index: string;
   title: LocalizedText;
   status: WorkStatus;
-  compact?: boolean;
   description: LocalizedText;
   technologies: string[];
-  link: string;
-  linkLabel: LocalizedText;
+  links: { href: string; label: LocalizedText }[];
   images: WorkImage[];
 }
 
 export const MY_WORKS: WorkShowcaseItem[] = [
   {
-    id: 'work-kennzeichen-suche',
-    index: '01',
-    title: {
-      de: 'Kfz-Kennzeichen-Suche',
-      en: 'German License Plate Search',
-    },
-    status: 'done',
-    compact: true,
-    description: {
-      de: 'Einfache und schnelle Suche nach deutschen Städten und Landkreisen anhand ihrer Kfz-Kennzeichen. Ich habe die Anwendung 2019–2020 während meiner Ausbildung entwickelt. Sie war eines meiner ersten Lernprojekte mit Vue 2.',
-      en: 'A quick, simple way to look up German cities and districts by their license plate codes. I built it in 2019–2020 during my vocational training as one of my first projects for learning Vue 2.',
-    },
-    technologies: ['Vue 2'],
-    link: 'https://github.com/gerasem/kennzeichen-suche',
-    linkLabel: {
-      de: 'Quellcode auf GitHub',
-      en: 'Source code on GitHub',
-    },
-    images: [
-      {
-        src: resolveSrc(kennzeichenSucheImg),
-        alt: {
-          de: 'Startansicht der Kfz-Kennzeichen-Suche mit Eingabefeld für das Ortskürzel',
-          en: 'German license plate search home screen with a field for the regional code',
-        },
-        caption: {
-          de: 'Kfz-Kennzeichen-Suche',
-          en: 'German License Plate Search',
-        },
-      },
-    ],
-  },
-  {
     id: 'work-loftitems',
-    index: '02',
+    index: '01',
     title: {
       de: 'loftitems.de — Online-Shop für Designer-Möbel im Loft-Stil',
       en: 'loftitems.de — Designer Loft-Style Furniture Online Store',
@@ -74,11 +39,12 @@ export const MY_WORKS: WorkShowcaseItem[] = [
       en: 'End-to-end online store for designer loft-style furniture — built completely from scratch, covering UI design and product photo editing, payment system integration, and ad campaign setup.',
     },
     technologies: ['Nuxt', 'Payload CMS'],
-    link: 'https://loftitems.de',
-    linkLabel: {
-      de: 'loftitems.de öffnen',
-      en: 'Visit loftitems.de',
-    },
+    links: [
+      {
+        href: 'https://loftitems.de',
+        label: { de: 'loftitems.de öffnen', en: 'Visit loftitems.de' },
+      },
+    ],
     images: [
       {
         src: resolveSrc(loftitemsStorefrontImg),
@@ -100,6 +66,43 @@ export const MY_WORKS: WorkShowcaseItem[] = [
         caption: {
           de: 'Payload CMS & Page Builder',
           en: 'Payload CMS & Page Builder',
+        },
+      },
+    ],
+  },
+  {
+    id: 'work-kennzeichen-suche',
+    index: '02',
+    title: {
+      de: 'Kfz-Kennzeichen-Suche',
+      en: 'German License Plate Search',
+    },
+    status: 'done',
+    description: {
+      de: 'Einfache und schnelle Suche nach deutschen Städten und Landkreisen anhand ihrer Kfz-Kennzeichen. Ich habe die Anwendung 2019–2020 während meiner Ausbildung entwickelt. Sie war eines meiner ersten Lernprojekte mit Vue 2.',
+      en: 'A quick, simple way to look up German cities and districts by their license plate codes. I built it in 2019–2020 during my vocational training as one of my first projects for learning Vue 2.',
+    },
+    technologies: ['Vue 2'],
+    links: [
+      {
+        href: 'https://kennzeichen-suche.de',
+        label: { de: 'Website öffnen', en: 'Visit website' },
+      },
+      {
+        href: 'https://github.com/gerasem/kennzeichen-suche',
+        label: { de: 'Quellcode auf GitHub', en: 'Source code on GitHub' },
+      },
+    ],
+    images: [
+      {
+        src: resolveSrc(kennzeichenSucheImg),
+        alt: {
+          de: 'Startansicht der Kfz-Kennzeichen-Suche mit Eingabefeld für das Ortskürzel',
+          en: 'German license plate search home screen with a field for the regional code',
+        },
+        caption: {
+          de: 'Kfz-Kennzeichen-Suche',
+          en: 'German License Plate Search',
         },
       },
     ],
