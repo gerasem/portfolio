@@ -1,4 +1,5 @@
 import type { LocalizedText } from './portfolioData';
+import kennzeichenSucheImg from '../assets/images/kennzeichen-suche.png';
 import loftitemsStorefrontImg from '../assets/images/loftitems_storefront.jpg';
 import loftitemsPayloadCmsImg from '../assets/images/loftitems_payload_cms.jpg';
 
@@ -18,6 +19,7 @@ export interface WorkShowcaseItem {
   index: string;
   title: LocalizedText;
   status: WorkStatus;
+  compact?: boolean;
   description: LocalizedText;
   technologies: string[];
   link: string;
@@ -27,16 +29,49 @@ export interface WorkShowcaseItem {
 
 export const MY_WORKS: WorkShowcaseItem[] = [
   {
-    id: 'work-loftitems',
+    id: 'work-kennzeichen-suche',
     index: '01',
+    title: {
+      de: 'Kfz-Kennzeichen-Suche',
+      en: 'German License Plate Search',
+    },
+    status: 'done',
+    compact: true,
+    description: {
+      de: 'Einfache und schnelle Suche nach deutschen Städten und Landkreisen anhand ihrer Kfz-Kennzeichen. Ich habe die Anwendung 2019–2020 während meiner Ausbildung entwickelt. Sie war eines meiner ersten Lernprojekte mit Vue 2.',
+      en: 'A quick, simple way to look up German cities and districts by their license plate codes. I built it in 2019–2020 during my vocational training as one of my first projects for learning Vue 2.',
+    },
+    technologies: ['Vue 2'],
+    link: 'https://github.com/gerasem/kennzeichen-suche',
+    linkLabel: {
+      de: 'Quellcode auf GitHub',
+      en: 'Source code on GitHub',
+    },
+    images: [
+      {
+        src: resolveSrc(kennzeichenSucheImg),
+        alt: {
+          de: 'Startansicht der Kfz-Kennzeichen-Suche mit Eingabefeld für das Ortskürzel',
+          en: 'German license plate search home screen with a field for the regional code',
+        },
+        caption: {
+          de: 'Kfz-Kennzeichen-Suche',
+          en: 'German License Plate Search',
+        },
+      },
+    ],
+  },
+  {
+    id: 'work-loftitems',
+    index: '02',
     title: {
       de: 'loftitems.de — Online-Shop für Designer-Möbel im Loft-Stil',
       en: 'loftitems.de — Designer Loft-Style Furniture Online Store',
     },
-    status: 'in-progress',
+    status: 'done',
     description: {
-      de: 'Eigenentwickelter Online-Shop für Designer-Möbel im Loft-Stil — komplett von Grund auf umgesetzt: vom UI-Design und der Bildbearbeitung über die Payment-Integration bis hin zur Einrichtung der Werbekampagnen. Aktuell befindet sich das Projekt in der Test- und Produktbefüllungsphase und geht in Kürze live.',
-      en: 'End-to-end online store for designer loft-style furniture — built completely from scratch, covering UI design and product photo editing, payment system integration, and ad campaign setup. Currently in testing and catalog population, launching soon.',
+      de: 'Eigenentwickelter Online-Shop für Designer-Möbel im Loft-Stil — komplett von Grund auf umgesetzt: vom UI-Design und der Bildbearbeitung über die Payment-Integration bis hin zur Einrichtung der Werbekampagnen.',
+      en: 'End-to-end online store for designer loft-style furniture — built completely from scratch, covering UI design and product photo editing, payment system integration, and ad campaign setup.',
     },
     technologies: ['Nuxt', 'Payload CMS'],
     link: 'https://loftitems.de',

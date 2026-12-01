@@ -95,7 +95,7 @@ function WorkGallery({
           image={work.images[0]}
           locale={locale}
           onClick={() => onOpenLightbox(0)}
-          className="aspect-[16/10] h-full min-h-[230px]"
+          className={`aspect-[16/10] ${work.compact ? '' : 'h-full min-h-[230px]'}`}
         />
       </div>
     );
@@ -221,7 +221,9 @@ export function WorksSection({ locale }: WorksSectionProps) {
                     delay: idx * 0.06,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="grid grid-cols-1 items-stretch gap-6 rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-[0_8px_28px_-10px_rgba(30,41,59,0.06)] transition-shadow duration-200 hover:shadow-[0_14px_34px_-10px_rgba(30,41,59,0.1)] sm:p-6 lg:grid-cols-12"
+                  className={`grid grid-cols-1 items-stretch gap-6 rounded-3xl border border-slate-200/70 bg-white/95 p-5 shadow-[0_8px_28px_-10px_rgba(30,41,59,0.06)] transition-shadow duration-200 hover:shadow-[0_14px_34px_-10px_rgba(30,41,59,0.1)] sm:p-6 lg:grid-cols-12 ${
+                    work.compact ? 'lg:max-w-4xl' : ''
+                  }`}
                 >
                   {/* Left Details Column */}
                   <div
@@ -309,7 +311,7 @@ export function WorksSection({ locale }: WorksSectionProps) {
 
                   {/* Right Adaptive 1 / 2 / 3 Image Gallery */}
                   {hasImages && (
-                    <div className="lg:col-span-7">
+                    <div className={`lg:col-span-7 ${work.compact ? 'lg:self-center' : ''}`}>
                       <WorkGallery
                         work={work}
                         locale={locale}
