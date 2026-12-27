@@ -1,4 +1,5 @@
 import type { LocalizedText } from './portfolioData';
+import hochzeitchenImg from '../assets/images/hochzeitchen.webp';
 import kennzeichenSucheImg from '../assets/images/kennzeichen-suche.png';
 import loftitemsStorefrontImg from '../assets/images/loftitems_storefront.jpg';
 import loftitemsPayloadCmsImg from '../assets/images/loftitems_payload_cms.jpg';
@@ -23,12 +24,46 @@ export interface WorkShowcaseItem {
   technologies: string[];
   links: { href: string; label: LocalizedText }[];
   images: WorkImage[];
+  compactPreview?: boolean;
 }
 
 export const MY_WORKS: WorkShowcaseItem[] = [
   {
-    id: 'work-loftitems',
+    id: 'work-hochzeitchen',
     index: '01',
+    title: {
+      de: 'hochzeitchen.de — Online-Shop für Hochzeitsaccessoires',
+      en: 'hochzeitchen.de — Wedding Accessories Store',
+    },
+    status: 'in-progress',
+    description: {
+      de: 'Für Hochzeitchen und loftitems.de habe ich einen modularen Shop-Baukasten entwickelt. In Payload CMS stellt die Redaktion mit meinem Page Builder Seiten aus Inhaltsblöcken zusammen. Über Nuxt Layers nutze ich ein gemeinsames Frontend und überschreibe nur die Komponenten, die sich je nach Shop unterscheiden. Mit KI automatisiere ich Teile der Entwicklung und des Testens.',
+      en: 'I built a modular storefront builder that powers both Hochzeitchen and loftitems.de. Editors assemble pages from content blocks using my page builder in Payload CMS. With Nuxt Layers, I share one frontend across stores and override only the components that differ. I use AI to automate parts of development and testing.',
+    },
+    technologies: ['Nuxt', 'Payload CMS'],
+    links: [
+      {
+        href: 'https://hochzeitchen.de',
+        label: { de: 'hochzeitchen.de öffnen', en: 'Visit hochzeitchen.de' },
+      },
+    ],
+    images: [
+      {
+        src: resolveSrc(hochzeitchenImg),
+        alt: {
+          de: 'Entwurf des Hochzeitchen-Katalogs mit Einladungskarten, Hochzeitskerzen und Tischdeko',
+          en: 'Hochzeitchen catalog mockup with invitations, wedding candles and table decorations',
+        },
+        caption: {
+          de: 'Produktübersicht · Entwurf',
+          en: 'Product catalog · Mockup',
+        },
+      },
+    ],
+  },
+  {
+    id: 'work-loftitems',
+    index: '02',
     title: {
       de: 'loftitems.de — Online-Shop für Designer-Möbel im Loft-Stil',
       en: 'loftitems.de — Designer Loft-Style Furniture Online Store',
@@ -72,7 +107,8 @@ export const MY_WORKS: WorkShowcaseItem[] = [
   },
   {
     id: 'work-kennzeichen-suche',
-    index: '02',
+    index: '03',
+    compactPreview: true,
     title: {
       de: 'Kfz-Kennzeichen-Suche',
       en: 'German License Plate Search',

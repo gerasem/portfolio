@@ -95,7 +95,7 @@ function WorkGallery({
           image={work.images[0]}
           locale={locale}
           onClick={() => onOpenLightbox(0)}
-          className="aspect-[16/10] max-w-[360px]"
+          className={work.compactPreview ? 'aspect-[16/10] max-w-[360px]' : 'aspect-[3/2]'}
         />
       </div>
     );
